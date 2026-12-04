@@ -1,0 +1,42 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
+name: Dependency notices
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: dependency-notices-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Check generated third-party notices
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Verify checked-in notices against locked distributions
+        run: python3 .github/scripts/dependency_licenses.py --check
+      - name: Include inventory inputs and project notices
+        if: always()
+        run: |
+          mkdir -p test-results/dependency-licenses
+          cp uv.lock pyproject.toml LICENSE.md THIRD_PARTY_NOTICES.md test-results/dependency-licenses/
+      - name: Upload dependency license evidence
+        if: always()
+        uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f # v7.0.0
+        with:
+          name: dependency-licenses
+          path: test-results/dependency-licenses/
+          retention-days: 90
+          if-no-files-found: error

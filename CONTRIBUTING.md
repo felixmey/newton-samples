@@ -100,6 +100,36 @@ Dependabot opens weekly PRs (Mondays, 06:00 UTC) for Python dependencies in
 `uv.lock` and for GitHub Actions. Minor and patch updates are grouped into one
 PR. GPU CI on these PRs starts after a maintainer comments `/ok to test <sha>`.
 
+### Dependency License Evidence
+
+The Dependency notices workflow checks the generated section of
+`THIRD_PARTY_NOTICES.md` and `licenses/THIRD_PARTY_LICENSES.txt` against `uv.lock`
+on every PR and push to `main`. For same-repository PRs, including Dependabot,
+the updater automatically regenerates stale notices, adds a GitHub-signed bot
+commit to that PR branch, and dispatches notices and CPU/quality checks on the
+updated branch. Both generated files appear in the PR diff; no manual version
+edits or artifact copying are needed. GPU tests still require maintainer vetting
+of the latest SHA under the existing copy-pr-bot process.
+
+The updater runs trusted code from the default branch, reads PR files as data,
+and only commits the two generated notice files. It does not execute PR code or
+consume PR-provided artifacts. It skips closed PRs, forks, and outdated runs, and
+uses the expected branch SHA to avoid overwriting newer commits. Fork authors
+can generate the files locally. Both workflows must first be merged to the default
+branch. The updater uses `GITHUB_TOKEN` with contents/actions write permissions;
+repository or organization policy must allow these permissions and bot commits
+to the PR branch. No personal token or signing secret is needed.
+
+Run `python .github/scripts/dependency_licenses.py --write-notices` with Python
+3.11 or later to update the files locally. Use `--check` to verify them. The
+collector reads hash-verified locked archives without installing dependencies;
+missing notices, missing declared license files, hash mismatches, and unsupported
+sources fail generation. Incomplete results never replace the checked-in notices.
+License changes remain subject to review. Supporting reports are also available
+in the `dependency-licenses` CI artifact (retained for 90 days). The unpinned build
+backend and separately downloaded assets require separate review, as described
+in [third-party notices](THIRD_PARTY_NOTICES.md).
+
 ### Test Time Budget
 
 Each sample's tests (setup, call, and teardown combined) must finish within

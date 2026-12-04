@@ -39,142 +39,169 @@ be added to these notices with their sources, revisions, and licenses.
 
 ## Dependency license inventory
 
-This inventory records the reviewed dependencies for project version 1.0.0.
-Python package names are matched to `uv.lock`; multiple versions reflect conditional
-Python and platform dependencies. The build backend has the version range declared
-in `pyproject.toml`. The Franka asset is included for completeness.
+For same-repository PRs, including Dependabot, CI automatically regenerates the
+section below and [collected license texts](licenses/THIRD_PARTY_LICENSES.txt),
+then adds a signed bot commit to the PR branch when either file changes. Both
+updates appear in the PR diff. A check verifies that these files match `uv.lock`.
+The workflows become active once installed on the default branch.
 
-Package links point to public upstream package metadata; the downloaded package
-distributions carry their full license texts and copyright notices. The Franka
-asset's upstream license is linked above; the asset files are downloaded separately.
-License labels below reproduce the reviewed inventory and do not select a branch
-of a multiple-license expression.
+To regenerate locally with Python 3.11 or later:
 
-Packages are installed separately. The Newton framework code described above is
-also included in this repository. The `uv_build` backend is used at build time.
-Development-only tools `pytest` and `ruff` are outside this runtime/build inventory.
+```bash
+python .github/scripts/dependency_licenses.py --write-notices
+```
 
-| Component | Version / revision | License | Upstream information |
-|---|---|---|---|
-| absl-py | 2.4.0 | Apache-2.0 | [Package metadata](https://pypi.org/project/absl-py/2.4.0/) |
-| addict | 2.4.0 | MIT | [Package metadata](https://pypi.org/project/addict/2.4.0/) |
-| alphashape | 1.3.1 | MIT | [Package metadata](https://pypi.org/project/alphashape/1.3.1/) |
-| annotated-types | 0.7.0 | MIT | [Package metadata](https://pypi.org/project/annotated-types/0.7.0/) |
-| anyio | 4.15.1 | MIT | [Package metadata](https://pypi.org/project/anyio/4.15.1/) |
-| attrs | 26.1.0 | MIT | [Package metadata](https://pypi.org/project/attrs/26.1.0/) |
-| blinker | 1.9.0 | MIT | [Package metadata](https://pypi.org/project/blinker/1.9.0/) |
-| cbor2 | 6.1.2 | MIT | [Package metadata](https://pypi.org/project/cbor2/6.1.2/) |
-| certifi | 2026.10.19 | MPL-2.0 | [Package metadata](https://pypi.org/project/certifi/2026.10.19/) |
-| cffi | 2.0.0 | MIT | [Package metadata](https://pypi.org/project/cffi/2.0.0/) |
-| charset-normalizer | 3.4.7 | MIT | [Package metadata](https://pypi.org/project/charset-normalizer/3.4.7/) |
-| click | 8.4.2 | BSD-3-Clause | [Package metadata](https://pypi.org/project/click/8.4.2/) |
-| click-log | 0.4.0 | MIT | [Package metadata](https://pypi.org/project/click-log/0.4.0/) |
-| coacd | 1.0.11 | MIT | [Package metadata](https://pypi.org/project/coacd/1.0.11/) |
-| colorama | 0.4.6 | BSD-3-Clause | [Package metadata](https://pypi.org/project/colorama/0.4.6/) |
-| configargparse | 1.7.5 | MIT | [Package metadata](https://pypi.org/project/configargparse/1.7.5/) |
-| contourpy | 1.3.3 | BSD-3-Clause | [Package metadata](https://pypi.org/project/contourpy/1.3.3/) |
-| cryptography | 50.0.2 | Apache-2.0 OR BSD-3-Clause | [Package metadata](https://pypi.org/project/cryptography/50.0.2/) |
-| cycler | 0.12.1 | BSD-3-Clause | [Package metadata](https://pypi.org/project/cycler/0.12.1/) |
-| dash | 4.3.0 | MIT | [Package metadata](https://pypi.org/project/dash/4.3.0/) |
-| etils | 1.14.0 | Apache-2.0 | [Package metadata](https://pypi.org/project/etils/1.14.0/) |
-| fast-simplification | 0.1.13 | MIT | [Package metadata](https://pypi.org/project/fast-simplification/0.1.13/) |
-| fastjsonschema | 2.21.2 | BSD-3-Clause | [Package metadata](https://pypi.org/project/fastjsonschema/2.21.2/) |
-| flask | 3.1.3 | BSD-3-Clause | [Package metadata](https://pypi.org/project/flask/3.1.3/) |
-| fonttools | 4.63.0 | MIT | [Package metadata](https://pypi.org/project/fonttools/4.63.0/) |
-| fsspec | 2026.6.0 | BSD-3-Clause | [Package metadata](https://pypi.org/project/fsspec/2026.6.0/) |
-| gitdb | 4.0.12 | BSD-3-Clause | [Package metadata](https://pypi.org/project/gitdb/4.0.12/) |
-| gitpython | 3.2.1 | BSD-3-Clause | [Package metadata](https://pypi.org/project/gitpython/3.2.1/) |
-| glfw | 2.10.0 | MIT | [Package metadata](https://pypi.org/project/glfw/2.10.0/) |
-| h11 | 0.16.0 | MIT | [Package metadata](https://pypi.org/project/h11/0.16.0/) |
-| httpcore | 1.0.9 | BSD-3-Clause | [Package metadata](https://pypi.org/project/httpcore/1.0.9/) |
-| httpx | 0.28.1 | BSD-3-Clause | [Package metadata](https://pypi.org/project/httpx/0.28.1/) |
-| httpx-sse | 0.4.3 | MIT | [Package metadata](https://pypi.org/project/httpx-sse/0.4.3/) |
-| idna | 3.18 | BSD-3-Clause | [Package metadata](https://pypi.org/project/idna/3.18/) |
-| imgui-bundle | 1.92.801 | MIT | [Package metadata](https://pypi.org/project/imgui-bundle/1.92.801/) |
-| importlib-metadata | 9.0.0 | Apache-2.0 | [Package metadata](https://pypi.org/project/importlib-metadata/9.0.0/) |
-| itsdangerous | 2.2.0 | BSD-3-Clause | [Package metadata](https://pypi.org/project/itsdangerous/2.2.0/) |
-| janus | 2.0.0 | Apache-2.0 | [Package metadata](https://pypi.org/project/janus/2.0.0/) |
-| jinja2 | 3.1.6 | BSD-3-Clause | [Package metadata](https://pypi.org/project/jinja2/3.1.6/) |
-| joblib | 1.5.3 | BSD-3-Clause | [Package metadata](https://pypi.org/project/joblib/1.5.3/) |
-| jsonschema | 4.26.0 | MIT | [Package metadata](https://pypi.org/project/jsonschema/4.26.0/) |
-| jsonschema-specifications | 2025.9.1 | MIT | [Package metadata](https://pypi.org/project/jsonschema-specifications/2025.9.1/) |
-| jupyter-core | 5.9.1 | BSD-3-Clause | [Package metadata](https://pypi.org/project/jupyter-core/5.9.1/) |
-| kiwisolver | 1.5.0 | BSD-3-Clause | [Package metadata](https://pypi.org/project/kiwisolver/1.5.0/) |
-| markdown-it-py | 4.2.0 | MIT | [Package metadata](https://pypi.org/project/markdown-it-py/4.2.0/) |
-| markupsafe | 3.0.3 | BSD-3-Clause | [Package metadata](https://pypi.org/project/markupsafe/3.0.3/) |
-| matplotlib | 3.11.0 | MATPLOTLIB License 1.3.0 or Later | [Package metadata](https://pypi.org/project/matplotlib/3.11.0/) |
-| mcp | 1.30.0 | MIT | [Package metadata](https://pypi.org/project/mcp/1.30.0/) |
-| mdurl | 0.1.2 | MIT | [Package metadata](https://pypi.org/project/mdurl/0.1.2/) |
-| meshio | 5.3.5 | MIT | [Package metadata](https://pypi.org/project/meshio/5.3.5/) |
-| ml-dtypes | 0.5.4 | Apache-2.0 | [Package metadata](https://pypi.org/project/ml-dtypes/0.5.4/) |
-| mujoco | 3.15.0 | Apache-2.0 | [Package metadata](https://pypi.org/project/mujoco/3.15.0/) |
-| mujoco-warp | 3.15.0 | Apache-2.0 | [Package metadata](https://pypi.org/project/mujoco-warp/3.15.0/) |
-| narwhals | 2.22.1 | MIT | [Package metadata](https://pypi.org/project/narwhals/2.22.1/) |
-| nbformat | 5.10.4 | BSD-3-Clause | [Package metadata](https://pypi.org/project/nbformat/5.10.4/) |
-| nest-asyncio | 1.6.0 | BSD-3-Clause | [Package metadata](https://pypi.org/project/nest-asyncio/1.6.0/) |
-| networkx | 3.6.1 | BSD-3-Clause | [Package metadata](https://pypi.org/project/networkx/3.6.1/) |
-| newton | 1.7.0 | Apache-2.0 | [Package metadata](https://pypi.org/project/newton/1.7.0/) |
-| newton-usd-schemas | 0.5.0 | Apache-2.0 | [Package metadata](https://pypi.org/project/newton-usd-schemas/0.5.0/) |
-| numpy | 2.4.6 | BSD-3-Clause | [Package metadata](https://pypi.org/project/numpy/2.4.6/) |
-| numpy | 2.5.0 | BSD-3-Clause, MIT, 0BSD, CC0-1.0, Zlib | [Package metadata](https://pypi.org/project/numpy/2.5.0/) |
-| onnx | 1.22.0 | Apache-2.0 | [Package metadata](https://pypi.org/project/onnx/1.22.0/) |
-| open3d | 0.19.0 | MIT | [Package metadata](https://pypi.org/project/open3d/0.19.0/) |
-| packaging | 26.2 | Apache-2.0, BSD-2-Clause | [Package metadata](https://pypi.org/project/packaging/26.2/) |
-| pandas | 3.0.3 | BSD-3-Clause | [Package metadata](https://pypi.org/project/pandas/3.0.3/) |
-| pillow | 13.0.0 | MIT-CMU | [Package metadata](https://pypi.org/project/pillow/13.0.0/) |
-| platformdirs | 4.10.0 | Expat License | [Package metadata](https://pypi.org/project/platformdirs/4.10.0/) |
-| plotly | 6.8.0 | MIT | [Package metadata](https://pypi.org/project/plotly/6.8.0/) |
-| protobuf | 7.36.2 | BSD-3-Clause | [Package metadata](https://pypi.org/project/protobuf/7.36.2/) |
-| pycollada | 0.9.3 | BSD-3-Clause | [Package metadata](https://pypi.org/project/pycollada/0.9.3/) |
-| pycparser | 3.0 | BSD-3-Clause | [Package metadata](https://pypi.org/project/pycparser/3.0/) |
-| pydantic | 2.13.4 | MIT | [Package metadata](https://pypi.org/project/pydantic/2.13.4/) |
-| pydantic-core | 2.46.4 | MIT | [Package metadata](https://pypi.org/project/pydantic-core/2.46.4/) |
-| pydantic-settings | 2.15.0 | MIT | [Package metadata](https://pypi.org/project/pydantic-settings/2.15.0/) |
-| pyglet | 2.1.14 | BSD-3-Clause | [Package metadata](https://pypi.org/project/pyglet/2.1.14/) |
-| pygments | 2.20.0 | BSD-2-Clause | [Package metadata](https://pypi.org/project/pygments/2.20.0/) |
-| pyjwt | 2.15.1 | MIT | [Package metadata](https://pypi.org/project/pyjwt/2.15.1/) |
-| pyopengl | 3.1.10 | BSD-3-Clause | [Package metadata](https://pypi.org/project/pyopengl/3.1.10/) |
-| pyparsing | 3.3.2 | MIT | [Package metadata](https://pypi.org/project/pyparsing/3.3.2/) |
-| pyquaternion | 0.9.9 | MIT | [Package metadata](https://pypi.org/project/pyquaternion/0.9.9/) |
-| python-dateutil | 2.9.0.post0 | BSD-3-Clause, Apache-2.0 | [Package metadata](https://pypi.org/project/python-dateutil/2.9.0.post0/) |
-| python-dotenv | 1.2.4 | BSD-3-Clause | [Package metadata](https://pypi.org/project/python-dotenv/1.2.4/) |
-| python-multipart | 0.0.32 | Apache-2.0 | [Package metadata](https://pypi.org/project/python-multipart/0.0.32/) |
-| pywin32 | 312 | PSF-2.0 | [Package metadata](https://pypi.org/project/pywin32/312/) |
-| pyyaml | 6.0.3 | MIT | [Package metadata](https://pypi.org/project/pyyaml/6.0.3/) |
-| referencing | 0.37.0 | MIT | [Package metadata](https://pypi.org/project/referencing/0.37.0/) |
-| requests | 2.34.2 | Apache-2.0 | [Package metadata](https://pypi.org/project/requests/2.34.2/) |
-| resolve-robotics-uri-py | 0.4.1 | BSD-3-Clause | [Package metadata](https://pypi.org/project/resolve-robotics-uri-py/0.4.1/) |
-| retrying | 1.4.2 | Apache-2.0 | [Package metadata](https://pypi.org/project/retrying/1.4.2/) |
-| rich | 15.0.0 | MIT | [Package metadata](https://pypi.org/project/rich/15.0.0/) |
-| rpds-py | 2026.5.1 | MIT | [Package metadata](https://pypi.org/project/rpds-py/2026.5.1/) |
-| rtree | 1.4.1 | MIT | [Package metadata](https://pypi.org/project/rtree/1.4.1/) |
-| scikit-learn | 1.9.0 | BSD-3-Clause | [Package metadata](https://pypi.org/project/scikit-learn/1.9.0/) |
-| scipy | 1.17.1 | BSD-3-Clause | [Package metadata](https://pypi.org/project/scipy/1.17.1/) |
-| scipy | 1.18.0 | BSD-3-Clause | [Package metadata](https://pypi.org/project/scipy/1.18.0/) |
-| setuptools | 84.2.1 | MIT | [Package metadata](https://pypi.org/project/setuptools/84.2.1/) |
-| shapely | 2.1.2 | BSD-3-Clause | [Package metadata](https://pypi.org/project/shapely/2.1.2/) |
-| six | 1.17.0 | MIT | [Package metadata](https://pypi.org/project/six/1.17.0/) |
-| smmap | 5.0.3 | BSD-3-Clause | [Package metadata](https://pypi.org/project/smmap/5.0.3/) |
-| sse-starlette | 3.4.5 | BSD-3-Clause | [Package metadata](https://pypi.org/project/sse-starlette/3.4.5/) |
-| starlette | 1.3.1 | BSD-3-Clause | [Package metadata](https://pypi.org/project/starlette/1.3.1/) |
-| threadpoolctl | 3.6.0 | BSD-3-Clause | [Package metadata](https://pypi.org/project/threadpoolctl/3.6.0/) |
-| tqdm | 4.68.3 | MIT, MPL-2.0 | [Package metadata](https://pypi.org/project/tqdm/4.68.3/) |
-| traitlets | 5.15.1 | BSD-3-Clause | [Package metadata](https://pypi.org/project/traitlets/5.15.1/) |
-| trimesh | 4.12.2 | MIT | [Package metadata](https://pypi.org/project/trimesh/4.12.2/) |
-| typing-extensions | 4.16.0 | PSF-2.0 | [Package metadata](https://pypi.org/project/typing-extensions/4.16.0/) |
-| typing-inspection | 0.4.2 | MIT | [Package metadata](https://pypi.org/project/typing-inspection/0.4.2/) |
-| tzdata | 2026.2 | Apache-2.0 | [Package metadata](https://pypi.org/project/tzdata/2026.2/) |
-| urllib3 | 2.8.0 | MIT | [Package metadata](https://pypi.org/project/urllib3/2.8.0/) |
-| usd-core | 26.3 | Modified Apache 2.0 License Version 2.0.1 | [Package metadata](https://pypi.org/project/usd-core/26.3/) |
-| usd-exchange | 2.3.0 | Apache-2.0 | [Package metadata](https://pypi.org/project/usd-exchange/2.3.0/) |
-| uvicorn | 0.49.0 | BSD-3-Clause | [Package metadata](https://pypi.org/project/uvicorn/0.49.0/) |
-| warp-lang | 1.17.0 | Apache-2.0 | [Package metadata](https://pypi.org/project/warp-lang/1.17.0/) |
-| warp-nn | 0.4.1 | Apache-2.0 | [Package metadata](https://pypi.org/project/warp-nn/0.4.1/) |
-| websockets | 17.3 | BSD-3-Clause | [Package metadata](https://pypi.org/project/websockets/17.3/) |
-| werkzeug | 3.1.9 | BSD-3-Clause | [Package metadata](https://pypi.org/project/werkzeug/3.1.9/) |
-| zipp | 4.1.0 | MIT | [Package metadata](https://pypi.org/project/zipp/4.1.0/) |
-| uv-build | >=0.11.0 | MIT OR Apache-2.0 | [Package metadata](https://pypi.org/project/uv-build/) |
-| franka_emika_panda (FR3 URDF and meshes) | f8fb7abcbeba2318814a74f3eeb02780ad7925d6 | Apache-2.0; additional Willow Garage BSD notice | [Asset license](https://github.com/newton-physics/newton-assets/blob/f8fb7abcbeba2318814a74f3eeb02780ad7925d6/franka_emika_panda/LICENSE) |
+Copied-code and downloaded-asset notices above remain maintained separately.
+The unpinned `uv_build` build backend is licensed under MIT OR Apache-2.0; see
+[upstream](https://github.com/astral-sh/uv/tree/main/crates/uv-build).
+The generated report records its declared requirement; it does not resolve or
+collect the backend's license texts.
 
-Dependency updates can change this inventory. Review the upstream license files
-and update the entries and retained notices when updating the lockfile or assets.
+<!-- BEGIN GENERATED DEPENDENCY NOTICES -->
+
+### Generated dependency license inventory
+
+uv.lock SHA-256 (LF line endings): `a9f6ef23dd8f63e23d7a35bb8ae45bc8cae092b6253c92de418fec296f82a0f6`
+
+pyproject.toml SHA-256 (LF line endings): `02582bd5c4ff1cfdf5e35a81832bb8b2efe24444bcb6a4553660d67ac1f476b6`
+
+Includes every locked third-party package/version across platforms, Python versions, extras, and dev groups.
+This is a superset of any individual installation. The local project is excluded.
+
+Generated from the smallest locked wheel per package/version, verified against its uv.lock SHA-256.
+If the wheel omits license files, the locked source archive is checked as a fallback.
+Archives are never installed or executed. Other platform wheels may bundle different code.
+The JSON companion records selected wheels, declarations, and collected license/notice files.
+[Collected license and notice texts](licenses/THIRD_PARTY_LICENSES.txt) include bundled component notices where present in those files.
+This is review evidence, not an OSRB approval, compatibility check, or exhaustive cross-platform license audit.
+
+Build backend requirements (not resolved in uv.lock): `uv_build>=0.11.0`
+
+| Component | Locked version | Declared license |
+|---|---|---|
+| [absl-py](https://pypi.org/project/absl-py/2.4.0/) | 2.4.0 | Apache-2.0 |
+| [addict](https://pypi.org/project/addict/2.4.0/) | 2.4.0 | License :: OSI Approved :: MIT License |
+| [alphashape](https://pypi.org/project/alphashape/1.3.1/) | 1.3.1 | MIT license |
+| [annotated-types](https://pypi.org/project/annotated-types/0.7.0/) | 0.7.0 | License :: OSI Approved :: MIT License |
+| [anyio](https://pypi.org/project/anyio/4.15.1/) | 4.15.1 | MIT |
+| [attrs](https://pypi.org/project/attrs/26.1.0/) | 26.1.0 | MIT |
+| [blinker](https://pypi.org/project/blinker/1.9.0/) | 1.9.0 | License :: OSI Approved :: MIT License |
+| [cbor2](https://pypi.org/project/cbor2/6.1.2/) | 6.1.2 | MIT |
+| [certifi](https://pypi.org/project/certifi/2026.10.19/) | 2026.10.19 | MPL-2.0 |
+| [cffi](https://pypi.org/project/cffi/2.0.0/) | 2.0.0 | MIT |
+| [charset-normalizer](https://pypi.org/project/charset-normalizer/3.4.7/) | 3.4.7 | MIT |
+| [click](https://pypi.org/project/click/8.4.2/) | 8.4.2 | BSD-3-Clause |
+| [click-log](https://pypi.org/project/click-log/0.4.0/) | 0.4.0 | MIT |
+| [coacd](https://pypi.org/project/coacd/1.0.11/) | 1.0.11 | MIT |
+| [colorama](https://pypi.org/project/colorama/0.4.6/) | 0.4.6 | License :: OSI Approved :: BSD License |
+| [configargparse](https://pypi.org/project/configargparse/1.7.5/) | 1.7.5 | MIT |
+| [contourpy](https://pypi.org/project/contourpy/1.3.3/) | 1.3.3 | License :: OSI Approved :: BSD License |
+| [cryptography](https://pypi.org/project/cryptography/50.0.2/) | 50.0.2 | Apache-2.0 OR BSD-3-Clause |
+| [cycler](https://pypi.org/project/cycler/0.12.1/) | 0.12.1 | License :: OSI Approved :: BSD License |
+| [dash](https://pypi.org/project/dash/4.3.0/) | 4.3.0 | MIT |
+| [etils](https://pypi.org/project/etils/1.14.0/) | 1.14.0 | License :: OSI Approved :: Apache Software License |
+| [fast-simplification](https://pypi.org/project/fast-simplification/0.1.13/) | 0.1.13 | MIT |
+| [fastjsonschema](https://pypi.org/project/fastjsonschema/2.21.2/) | 2.21.2 | BSD |
+| [flask](https://pypi.org/project/flask/3.1.3/) | 3.1.3 | BSD-3-Clause |
+| [fonttools](https://pypi.org/project/fonttools/4.63.0/) | 4.63.0 | MIT |
+| [fsspec](https://pypi.org/project/fsspec/2026.6.0/) | 2026.6.0 | BSD-3-Clause |
+| [gitdb](https://pypi.org/project/gitdb/4.0.12/) | 4.0.12 | BSD License |
+| [gitpython](https://pypi.org/project/gitpython/3.2.1/) | 3.2.1 | BSD-3-Clause |
+| [glfw](https://pypi.org/project/glfw/2.10.0/) | 2.10.0 | MIT |
+| [h11](https://pypi.org/project/h11/0.16.0/) | 0.16.0 | MIT |
+| [httpcore](https://pypi.org/project/httpcore/1.0.9/) | 1.0.9 | BSD-3-Clause |
+| [httpx](https://pypi.org/project/httpx/0.28.1/) | 0.28.1 | BSD-3-Clause |
+| [httpx-sse](https://pypi.org/project/httpx-sse/0.4.3/) | 0.4.3 | MIT |
+| [idna](https://pypi.org/project/idna/3.18/) | 3.18 | BSD-3-Clause |
+| [imgui-bundle](https://pypi.org/project/imgui-bundle/1.92.801/) | 1.92.801 | License :: OSI Approved :: MIT License |
+| [importlib-metadata](https://pypi.org/project/importlib-metadata/9.0.0/) | 9.0.0 | Apache-2.0 |
+| [iniconfig](https://pypi.org/project/iniconfig/2.3.0/) | 2.3.0 | MIT |
+| [itsdangerous](https://pypi.org/project/itsdangerous/2.2.0/) | 2.2.0 | License :: OSI Approved :: BSD License |
+| [janus](https://pypi.org/project/janus/2.0.0/) | 2.0.0 | Apache 2 |
+| [jinja2](https://pypi.org/project/jinja2/3.1.6/) | 3.1.6 | License :: OSI Approved :: BSD License |
+| [joblib](https://pypi.org/project/joblib/1.5.3/) | 1.5.3 | BSD-3-Clause |
+| [jsonschema](https://pypi.org/project/jsonschema/4.26.0/) | 4.26.0 | MIT |
+| [jsonschema-specifications](https://pypi.org/project/jsonschema-specifications/2025.9.1/) | 2025.9.1 | MIT |
+| [jupyter-core](https://pypi.org/project/jupyter-core/5.9.1/) | 5.9.1 | BSD-3-Clause |
+| [kiwisolver](https://pypi.org/project/kiwisolver/1.5.0/) | 1.5.0 | License :: OSI Approved :: BSD License |
+| [markdown-it-py](https://pypi.org/project/markdown-it-py/4.2.0/) | 4.2.0 | License :: OSI Approved :: MIT License |
+| [markupsafe](https://pypi.org/project/markupsafe/3.0.3/) | 3.0.3 | BSD-3-Clause |
+| [matplotlib](https://pypi.org/project/matplotlib/3.11.0/) | 3.11.0 | License :: OSI Approved :: Python Software Foundation License |
+| [mcp](https://pypi.org/project/mcp/1.30.0/) | 1.30.0 | MIT |
+| [mdurl](https://pypi.org/project/mdurl/0.1.2/) | 0.1.2 | License :: OSI Approved :: MIT License |
+| [meshio](https://pypi.org/project/meshio/5.3.5/) | 5.3.5 | License :: OSI Approved :: MIT License |
+| [ml-dtypes](https://pypi.org/project/ml-dtypes/0.5.4/) | 0.5.4 | Apache-2.0 |
+| [mujoco](https://pypi.org/project/mujoco/3.15.0/) | 3.15.0 | Apache-2.0 |
+| [mujoco-warp](https://pypi.org/project/mujoco-warp/3.15.0/) | 3.15.0 | Apache-2.0 |
+| [narwhals](https://pypi.org/project/narwhals/2.22.1/) | 2.22.1 | MIT |
+| [nbformat](https://pypi.org/project/nbformat/5.10.4/) | 5.10.4 | License :: OSI Approved :: BSD License |
+| [nest-asyncio](https://pypi.org/project/nest-asyncio/1.6.0/) | 1.6.0 | BSD |
+| [networkx](https://pypi.org/project/networkx/3.6.1/) | 3.6.1 | BSD-3-Clause |
+| [newton](https://pypi.org/project/newton/1.7.0/) | 1.7.0 | Apache-2.0 |
+| [newton-usd-schemas](https://pypi.org/project/newton-usd-schemas/0.5.0/) | 0.5.0 | Apache-2.0 |
+| [numpy](https://pypi.org/project/numpy/2.4.6/) | 2.4.6 | BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0 |
+| [numpy](https://pypi.org/project/numpy/2.5.0/) | 2.5.0 | BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0 |
+| [onnx](https://pypi.org/project/onnx/1.22.0/) | 1.22.0 | Apache-2.0 |
+| [open3d](https://pypi.org/project/open3d/0.19.0/) | 0.19.0 | MIT |
+| [packaging](https://pypi.org/project/packaging/26.2/) | 26.2 | Apache-2.0 OR BSD-2-Clause |
+| [pandas](https://pypi.org/project/pandas/3.0.3/) | 3.0.3 | License :: OSI Approved :: BSD License |
+| [pillow](https://pypi.org/project/pillow/13.0.0/) | 13.0.0 | MIT-CMU |
+| [platformdirs](https://pypi.org/project/platformdirs/4.10.0/) | 4.10.0 | MIT |
+| [plotly](https://pypi.org/project/plotly/6.8.0/) | 6.8.0 | MIT |
+| [pluggy](https://pypi.org/project/pluggy/1.6.0/) | 1.6.0 | MIT |
+| [protobuf](https://pypi.org/project/protobuf/7.36.2/) | 7.36.2 | 3-Clause BSD License |
+| [pycollada](https://pypi.org/project/pycollada/0.9.3/) | 0.9.3 | BSD |
+| [pycparser](https://pypi.org/project/pycparser/3.0/) | 3.0 | BSD-3-Clause |
+| [pydantic](https://pypi.org/project/pydantic/2.13.4/) | 2.13.4 | MIT |
+| [pydantic-core](https://pypi.org/project/pydantic-core/2.46.4/) | 2.46.4 | MIT |
+| [pydantic-settings](https://pypi.org/project/pydantic-settings/2.15.0/) | 2.15.0 | MIT |
+| [pyglet](https://pypi.org/project/pyglet/2.1.14/) | 2.1.14 | See collected license texts |
+| [pygments](https://pypi.org/project/pygments/2.20.0/) | 2.20.0 | BSD-2-Clause |
+| [pyjwt](https://pypi.org/project/pyjwt/2.15.1/) | 2.15.1 | MIT |
+| [pyopengl](https://pypi.org/project/pyopengl/3.1.10/) | 3.1.10 | License :: OSI Approved :: BSD License |
+| [pyparsing](https://pypi.org/project/pyparsing/3.3.2/) | 3.3.2 | MIT |
+| [pyquaternion](https://pypi.org/project/pyquaternion/0.9.9/) | 0.9.9 | MIT |
+| [pytest](https://pypi.org/project/pytest/9.1.1/) | 9.1.1 | MIT |
+| [python-dateutil](https://pypi.org/project/python-dateutil/2.9.0.post0/) | 2.9.0.post0 | Dual License |
+| [python-dotenv](https://pypi.org/project/python-dotenv/1.2.4/) | 1.2.4 | BSD-3-Clause |
+| [python-multipart](https://pypi.org/project/python-multipart/0.0.32/) | 0.0.32 | Apache-2.0 |
+| [pywin32](https://pypi.org/project/pywin32/312/) | 312 | PSF |
+| [pyyaml](https://pypi.org/project/pyyaml/6.0.3/) | 6.0.3 | MIT |
+| [referencing](https://pypi.org/project/referencing/0.37.0/) | 0.37.0 | MIT |
+| [requests](https://pypi.org/project/requests/2.34.2/) | 2.34.2 | Apache-2.0 |
+| [resolve-robotics-uri-py](https://pypi.org/project/resolve-robotics-uri-py/0.4.1/) | 0.4.1 | BSD |
+| [retrying](https://pypi.org/project/retrying/1.4.2/) | 1.4.2 | Apache-2.0 |
+| [rich](https://pypi.org/project/rich/15.0.0/) | 15.0.0 | MIT |
+| [rpds-py](https://pypi.org/project/rpds-py/2026.5.1/) | 2026.5.1 | MIT |
+| [rtree](https://pypi.org/project/rtree/1.4.1/) | 1.4.1 | MIT |
+| [ruff](https://pypi.org/project/ruff/0.16.8/) | 0.16.8 | MIT |
+| [scikit-learn](https://pypi.org/project/scikit-learn/1.9.0/) | 1.9.0 | BSD-3-Clause |
+| [scipy](https://pypi.org/project/scipy/1.17.1/) | 1.17.1 | License :: OSI Approved :: BSD License |
+| [scipy](https://pypi.org/project/scipy/1.18.0/) | 1.18.0 | License :: OSI Approved :: BSD License |
+| [setuptools](https://pypi.org/project/setuptools/84.2.1/) | 84.2.1 | MIT |
+| [shapely](https://pypi.org/project/shapely/2.1.2/) | 2.1.2 | BSD 3-Clause |
+| [six](https://pypi.org/project/six/1.17.0/) | 1.17.0 | MIT |
+| [smmap](https://pypi.org/project/smmap/5.0.3/) | 5.0.3 | BSD-3-Clause |
+| [sse-starlette](https://pypi.org/project/sse-starlette/3.4.5/) | 3.4.5 | BSD-3-Clause |
+| [starlette](https://pypi.org/project/starlette/1.3.1/) | 1.3.1 | BSD-3-Clause |
+| [threadpoolctl](https://pypi.org/project/threadpoolctl/3.6.0/) | 3.6.0 | BSD-3-Clause |
+| [tqdm](https://pypi.org/project/tqdm/4.68.3/) | 4.68.3 | MPL-2.0 AND MIT |
+| [traitlets](https://pypi.org/project/traitlets/5.15.1/) | 5.15.1 | License :: OSI Approved :: BSD License |
+| [trimesh](https://pypi.org/project/trimesh/4.12.2/) | 4.12.2 | License :: OSI Approved :: MIT License |
+| [typing-extensions](https://pypi.org/project/typing-extensions/4.16.0/) | 4.16.0 | PSF-2.0 |
+| [typing-inspection](https://pypi.org/project/typing-inspection/0.4.2/) | 0.4.2 | MIT |
+| [tzdata](https://pypi.org/project/tzdata/2026.2/) | 2026.2 | Apache-2.0 |
+| [urllib3](https://pypi.org/project/urllib3/2.8.0/) | 2.8.0 | MIT |
+| [usd-core](https://pypi.org/project/usd-core/26.3/) | 26.3 | LicenseRef-TOST-1.0 |
+| [usd-exchange](https://pypi.org/project/usd-exchange/2.3.0/) | 2.3.0 | Apache-2.0 |
+| [uvicorn](https://pypi.org/project/uvicorn/0.49.0/) | 0.49.0 | BSD-3-Clause |
+| [warp-lang](https://pypi.org/project/warp-lang/1.17.0/) | 1.17.0 | Apache-2.0 |
+| [warp-nn](https://pypi.org/project/warp-nn/0.4.1/) | 0.4.1 | Apache-2.0 |
+| [websockets](https://pypi.org/project/websockets/17.3/) | 17.3 | BSD-3-Clause |
+| [werkzeug](https://pypi.org/project/werkzeug/3.1.9/) | 3.1.9 | BSD-3-Clause |
+| [zipp](https://pypi.org/project/zipp/4.1.0/) | 4.1.0 | MIT |
+
+<!-- END GENERATED DEPENDENCY NOTICES -->
+
+The manually reviewed inventory for the original source release remains available
+in the [approved release's notices](https://github.com/NVIDIA/newton-samples/blob/7997e515412473c7b641ab5aa1c62b6ac191e9eb/THIRD_PARTY_NOTICES.md).
